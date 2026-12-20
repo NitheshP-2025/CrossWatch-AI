@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrossWatch marshal</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee;min-height:100vh}
+ #status{padding:10px 14px;font-size:14px;background:#222}
+ #banner{display:none;margin:14px;padding:18px;border-radius:12px;background:#b00020;color:#fff}
+ #banner h1{margin:0 0 8px;font-size:28px} #banner p{margin:6px 0;font-size:18px}
+ button{font-size:18px;padding:12px 18px;border:0;border-radius:8px;margin-top:10px;background:#fff;color:#111}
+ #idle{padding:30px;text-align:center;font-size:20px;color:#9c9}
+ .low{background:#665500!important;color:#fff}
+</style></head><body>
+<div id="status">Connecting to laptop...</div>
+<div id="idle">Watching. No active alert.</div>
+<div id="banner"><h1 id="rule"></h1><p id="reason"></p><p id="meta"></p><button id="dismiss">Dismiss (false alarm)</button></div>
+<script>
+let last = 0, cur = null, hideTimer = null;
+const $ = id => document.getElementById(id);
+const TITLES = {R1: "FAST VEHICLE - PEOPLE AT CROSSING", R2: "HIDDEN PEDESTRIAN", R3: "MULTIPLE THREAT"};
+function beep(){ try{ const c = new (window.AudioContext||window.webkitAudioContext)(); const o = c.createOscillator();
+  o.connect(c.destination); o.frequency.value = 880; o.start(); setTimeout(()=>{o.stop(); c.close()}, 250);}catch(e){}
+  if (navigator.vibrate) navigator.vibrate([200,100,200]); }
+function show(a){
+  cur = a; $("rule").textContent = TITLES[a.rule] || a.rule; $("reason").textContent = a.reason;
+  $("meta").textContent = "speed " + a.speed_kmh.toFixed(0) + " ± " + a.speed_err.toFixed(0) + " km/h, confidence " + Math.round(a.confidence*100) + "%, reason code " + a.rule;
+  $("banner").style.display = "block"; $("idle").style.display = "none"; beep();
+  clearTimeout(hideTimer); hideTimer = setTimeout(hide, 8000);
+}
+function hide(){ $("banner").style.display = "none"; $("idle").style.display = "block"; cur = null; }
+async function poll(){
+  try{
+    const j = await (await fetch("/api/alerts?since=" + last)).json();
+    for (const a of j.alerts){ last = Math.max(last, a.id); show(a); }
+    const s = $("status"); s.className = j.lowconf ? "low" : "";
+    s.textContent = j.lowconf ? "LOW CONFIDENCE - glare/dark/occluded: no alerts being sent" : "Connected - system running";
+  }catch(e){ $("status").textContent = "Lost connection to laptop (offline mode: check Wi-Fi)"; }
+}
+$("dismiss").onclick = async () => { if (!cur) return;
+  await fetch("/api/dismiss", {method: "POST", body: JSON.stringify({id: cur.id})}); hide(); };
+setInterval(poll, 1000); poll();
+</script></body></html>

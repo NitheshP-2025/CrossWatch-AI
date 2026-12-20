@@ -1,0 +1,39 @@
+{
+ "tag": "SIMULATED",
+ "clips": 40,
+ "hours": 0.1111,
+ "per_rule": {
+  "R1": {
+   "tp": 21,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.955,
+   "recall": 1.0
+  },
+  "R2": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "R3": {
+   "tp": 11,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  }
+ },
+ "tolerance_s": 1.0,
+ "overall": {
+  "precision": 0.98,
+  "recall": 1.0
+ },
+ "false_alarms_per_hour": 9.0,
+ "speed_mae_kmh": 0.25,
+ "speed_bias_kmh": -0.07,
+ "speed_p95_abs_err_kmh": 0.69,
+ "median_alert_lag_s_after_label_start": 0.4,
+ "warning": "SIMULATED clips with oracle labels (same rules on noise-free truth): measures perception noise only. Report separately from real, hand-labelled results."
+}

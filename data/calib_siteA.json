@@ -1,0 +1,12 @@
+{
+  "site": "siteA (SIMULATED site - replace with your own 4-point calibration)",
+  "image_size": [1280, 720],
+  "image_points": [[150, 700], [1130, 700], [760, 250], [560, 250]],
+  "world_points": [[0, -3], [0, 10], [60, 10], [60, -3]],
+  "scene": {
+    "crosswalk": [[40, 0], [44, 0], [44, 7], [40, 7]],
+    "waiting_zones": [[[39, 7], [45, 7], [45, 9.5], [39, 9.5]], [[39, -2.5], [45, -2.5], [45, 0], [39, 0]]],
+    "lane_edges": [0, 3.5, 7]
+  },
+  "rules": {"speed_limit_kmh": 30, "detect_range_m": 40, "decel_thr": 3.4, "eye_height_m": 1.2}
+}
