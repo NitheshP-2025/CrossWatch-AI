@@ -1,0 +1,2 @@
+# Only needed for real video (YOLO-nano + ByteTrack). The simulated demo runs without it.
+ultralytics>=8.3
