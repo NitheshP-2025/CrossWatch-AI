@@ -1,0 +1,124 @@
+{
+ "label": "(SIMULATED)",
+ "kpis": {
+  "video_duration_s": 20.0,
+  "crossing_events": 2,
+  "near_misses": 0,
+  "near_misses_per_100_crossings": 0.0,
+  "pet_threshold_s": 1.5,
+  "p85_arrival_speed_kmh": 49.5,
+  "yield_rate": 0.0,
+  "hidden_zone_stepouts": 2,
+  "hidden_waiting_share": 0.26,
+  "alerts_by_rule": {
+   "R1": 2,
+   "R2": 2,
+   "R3": 2
+  },
+  "alerts_per_hour": 1080.0,
+  "low_confidence_suppressed": 2,
+  "processing_wall_s": 0.06,
+  "realtime_factor": 328.1,
+  "reach": null,
+  "note": "Time saved vs manual coding must be measured: time a person coding the same clips by hand."
+ },
+ "stepout_points": [
+  [
+   41.6,
+   7.0
+  ],
+  [
+   41.4,
+   6.9
+  ]
+ ],
+ "nearmiss_points": [],
+ "alerts": [
+  {
+   "t": 3.6,
+   "rule": "R1",
+   "reason": "Over-speed 52 \u00b1 1 km/h (limit 30), 1 person(s) at crossing, 33 m away",
+   "speed": 52.27017588817691,
+   "err": 1.2923829045783946,
+   "conf": 1.0
+  },
+  {
+   "t": 3.6,
+   "rule": "R2",
+   "reason": "View blocked: 1 person(s) hidden from rider at 52 \u00b1 1 km/h, 33 m away",
+   "speed": 52.27017588817691,
+   "err": 1.2923829045783946,
+   "conf": 0.9
+  },
+  {
+   "t": 5.7,
+   "rule": "R3",
+   "reason": "Multiple threat: pedestrian crossing past stopped bus; adjacent-lane motorcycle at 53 \u00b1 3 km/h needs 28.0 m/s\u00b2 to stop",
+   "speed": 53.08065730361351,
+   "err": 3.3589345657598737,
+   "conf": 0.9
+  },
+  {
+   "t": 13.6,
+   "rule": "R1",
+   "reason": "Over-speed 51 \u00b1 1 km/h (limit 30), 1 person(s) at crossing, 33 m away",
+   "speed": 50.945811570724636,
+   "err": 1.2770856739680398,
+   "conf": 1.0
+  },
+  {
+   "t": 13.6,
+   "rule": "R2",
+   "reason": "View blocked: 1 person(s) hidden from rider at 51 \u00b1 1 km/h, 33 m away",
+   "speed": 50.945811570724636,
+   "err": 1.2770856739680398,
+   "conf": 0.9
+  },
+  {
+   "t": 14.0,
+   "rule": "R3",
+   "reason": "Multiple threat: pedestrian crossing past stopped car; adjacent-lane motorcycle at 50 \u00b1 1 km/h needs 3.5 m/s\u00b2 to stop",
+   "speed": 50.419919434999464,
+   "err": 0.9755361073904881,
+   "conf": 0.9
+  }
+ ],
+ "conflicts": [
+  {
+   "vehicle": 1,
+   "ped": 2,
+   "pet_s": 3.58,
+   "t": 6.17,
+   "x": 42.0,
+   "y": 1.8,
+   "near_miss": false
+  },
+  {
+   "vehicle": 1,
+   "ped": 102,
+   "pet_s": 11.75,
+   "t": 6.17,
+   "x": 42.0,
+   "y": 1.8,
+   "near_miss": false
+  },
+  {
+   "vehicle": 101,
+   "ped": 2,
+   "pet_s": 6.35,
+   "t": 9.8,
+   "x": 42.0,
+   "y": 1.7,
+   "near_miss": false
+  },
+  {
+   "vehicle": 101,
+   "ped": 102,
+   "pet_s": 1.79,
+   "t": 16.15,
+   "x": 42.0,
+   "y": 1.7,
+   "near_miss": false
+  }
+ ]
+}

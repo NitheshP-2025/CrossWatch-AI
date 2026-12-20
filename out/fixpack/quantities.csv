@@ -1,0 +1,6 @@
+item,quantity,unit,basis
+No-parking / no-halting zone on approach kerb,10.0,m,[ASSUMPTION] 10 m before crossing; verify against local standard
+Regulatory sign for the zone (start + repeat),2,nos,one at each end of the zone
+"Engineer review of speed management (warning signs, raised crossing, rumble strips)",1,review,type and quantity chosen by the engineer
+Advance stop/yield line across all approach lanes,7,m of marking,"2 lanes, set back per local standard"
+Engineer review of refuge island / staggered crossing,1,review,optional
